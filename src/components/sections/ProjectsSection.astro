@@ -1,0 +1,48 @@
+---
+import type { ImageMetadata } from "astro";
+import PortfolioSection from "./PortfolioSection.astro";
+import ProjectEntry from "./ProjectEntry.astro";
+import musePreview from "../../assets/projects/muse.png";
+
+interface Project {
+    name: string;
+    description: string;
+    liveHref?: string;
+    repoHref?: string;
+    image?: ImageMetadata;
+    imageAlt?: string;
+    tags: string[];
+}
+
+const projects: Project[] = [
+    {
+        name: "Muse",
+        description:
+            "A web UI for YouTube with its own accounts, persistent playback, playlists, likes, history, friends, and synced watch rooms.",
+        liveHref: "https://muse.agilsosa.workers.dev/",
+        repoHref: "https://github.com/agilsosa/muse",
+        image: musePreview,
+        imageAlt:
+            "Muse web UI home view showing featured video and feed filters",
+        tags: ["React", "TanStack", "Hono", "Cloudflare Workers"],
+    },
+];
+---
+
+<PortfolioSection title="Projects">
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {
+            projects.map((project) => (
+                <ProjectEntry
+                    name={project.name}
+                    description={project.description}
+                    liveHref={project.liveHref}
+                    repoHref={project.repoHref}
+                    image={project.image}
+                    imageAlt={project.imageAlt}
+                    tags={project.tags}
+                />
+            ))
+        }
+    </ul>
+</PortfolioSection>

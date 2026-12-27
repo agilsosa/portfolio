@@ -7,18 +7,22 @@ interface Props {
     label: string;
 }
 const { Icon, href, label } = Astro.props;
+const isMailto = href.startsWith("mailto:");
 ---
 
 <li>
     <a
         href={href}
-        target="_blank"
-        class="border-solid border border-muted rounded-lg w-8 h-8 hover:bg-muted transition-all duration-75 cursor-pointer flex justify-center items-center"
-        aria-label={label}
-        ><Icon
-            stroke="var(--color-foreground)"
-            stroke-width="2px"
-            class="w-[1.1rem] h-[1.1rem]"
-        /></a
+        target={isMailto ? undefined : "_blank"}
+        rel={isMailto ? undefined : "noopener noreferrer"}
+        class="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground hover:underline underline-offset-4 transition-colors"
     >
+        <Icon
+            stroke="currentColor"
+            stroke-width="2"
+            class="w-3.5 h-3.5 shrink-0"
+            aria-hidden="true"
+        />
+        <span>{label}</span>
+    </a>
 </li>

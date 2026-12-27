@@ -12,12 +12,11 @@ const { institution, title, time, href } = Astro.props;
 ---
 
 <li>
-    <div class="flex justify-between flex-col md:flex-row">
+    <div class="flex justify-between items-baseline gap-2 flex-col sm:flex-row">
         <div>
             <EntryTitle text={institution} {href} />
-
-            <p class="text-sm">{title}</p>
+            <p class="text-sm text-muted-foreground">{title}</p>
         </div>
-        <p class="text-muted-foreground text-sm">{time}</p>
+        <p class="text-muted-foreground text-sm shrink-0">{time}</p>
     </div>
 </li>

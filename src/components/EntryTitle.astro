@@ -15,15 +15,16 @@ const id = text.toLocaleLowerCase().replaceAll(" ", "") + "description";
 {
     href ? (
         <a
-            aria-describedby={id}
-            class="font-bold hover:underline underline-offset-2"
+            aria-describedby={tooltipText ? id : undefined}
+            class="text-base font-bold hover:underline underline-offset-4"
             href={href}
             target="_blank"
+            rel="noopener noreferrer"
         >
             {text}
         </a>
     ) : (
-        <p aria-describedby={id} class="font-bold">
+        <p aria-describedby={tooltipText ? id : undefined} class="text-base font-bold">
             {text}
         </p>
     )
